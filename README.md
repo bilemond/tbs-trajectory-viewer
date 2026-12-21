@@ -1,6 +1,6 @@
 # TBS 轨迹浏览器
 
-**下载整个仓库并解压，双击 [index.html](index.html) 即可离线查看。** 请保留同目录的 `data`、`app.js` 和 `style.css`。推荐使用新版 Chrome、Edge 或 Safari。离线查看无需安装 Python，也无需 OSS 权限。
+**[下载 ZIP](https://github.com/bilemond/tbs-trajectory-viewer/archive/refs/heads/main.zip)，完整解压后双击 `index.html` 即可离线查看。** 请保留同目录的 `data`、`app.js` 和 `style.css`。推荐使用新版 Chrome、Edge 或 Safari。离线查看无需安装 Python，也无需 OSS 权限。
 
 ## 查看轨迹
 
@@ -8,7 +8,25 @@
 - 点击「均未过 18」可筛出三组都未通过的题目。每个圆点代表一组模型，绿色表示该组至少一次通过。
 - 点击 R1、R2 等切换运行。步骤搜索框输入 `#16` 跳到第 16 步，← 和 → 可在筛选后的步骤间移动。
 - 默认样例为空间细胞注释 1M R1，包含 33 步的工具参数和返回。其他运行显示索引记录。部分长文本只有节选，工具错误和评测得分分别显示。
-- 「查看题面」展示同题 1M R1 的首条用户输入。「运行信息」提供批次、运行 ID、工具统计和 OSS 对象路径。只有主动打开 OpenEnv 链接才会跳转至外部平台。
+- 「查看题面」展示同题 1M R1 的首条用户输入。「运行信息」提供批次、运行 ID、工具统计和 OSS 对象路径。点击 OpenEnv 链接会跳转至外部平台。
+
+## 可选功能 · 读取 OSS 原文
+
+完整请求、原始响应和工具参数需要本机服务和本人的 OSS 只读权限。无权限时仍可离线浏览全部索引。
+
+1. 使用 Python 3.9 或更高版本，只需标准库。程序按下表顺序查找本地配置。请把配置文件放在仓库外，不要将密钥粘贴进网页、代码或 Git。
+2. macOS 可双击 `查看完整轨迹.command`。Windows 可双击 `start-windows.cmd`。也可在项目目录运行 `python3 reader.py --open`，Windows 可运行 `py -3 reader.py --open`。
+3. 在步骤详情中点击「读取本步原文」。按钮显示预计分片大小。工具返回通常在下一步请求中，页面按工具 ID 尝试匹配。「完整请求」和「原始响应」分别展示客户端请求和响应。
+4. 服务只监听本机 `127.0.0.1`。默认端口 18470 已占用时会改用空闲端口，请使用终端显示的地址。按 Ctrl+C 退出。
+
+| 顺序 | 配置 |
+| --- | --- |
+| 1 | 环境变量 `TBS_OSS_CREDENTIALS` 指向个人 JSON 配置文件 |
+| 2 | 环境变量 `OSS_ACCESS_KEY_ID` 和 `OSS_ACCESS_KEY_SECRET`，可选 `OSS_SESSION_TOKEN` |
+| 3 | 用户目录下的 `.aliyun/tbs-trajectory-viewer.json` |
+| 4 | 用户目录的 `.aliyun/` 中唯一的 `*-openenv.json` |
+
+JSON 文件使用字符串字段 `id`、`secret`，临时凭证可提供 `token`。服务按需获取所选运行的清单与单个分片并校验哈希。读取原文时会产生网络流量，未访问的分片不会下载。点击原文按钮后若提示 403，请检查个人 RAM 账号对本批次的访问权限。
 
 ## 数据范围
 
@@ -23,3 +41,5 @@
 共有 52 题至少一组通过。192K 的 `microarch-modeling` 和 `qsm-reconstruction` 各有两条 R1 记录，补验单独列出。清单的 218,903 次调用含 4 次重试。索引按顺序列出 218,899 次模型调用和 172 条搜索，共 219,071 步。两次末次调用截断已在页面标明。
 
 `data/catalog.js` 保存题面和目录，`data/runs/` 按运行 ID 存放 619 个浏览器可直接载入的压缩索引。无需 Git LFS。仓库不包含 OSS 个人密钥、完整原始请求归档或容器归档。
+
+可运行 `python3 snapshot.py` 在本地检查所有索引和统计值，无需网络或凭证。
