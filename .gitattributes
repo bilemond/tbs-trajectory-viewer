@@ -1,0 +1,6 @@
+* text=auto
+*.py text eol=lf
+*.command text eol=lf
+*.cmd text eol=crlf
+data/catalog.js -text -diff
+data/runs/*.js -text -diff

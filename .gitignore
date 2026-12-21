@@ -1,0 +1,25 @@
+# Local exports, configuration and raw evidence stay on this machine.
+/data/*
+!/data/catalog.js
+!/data/runs/
+/data/runs/*
+!/data/runs/*.js
+.venv/
+.env*
+.envrc
+.ossutilconfig
+*.key
+*.pem
+*credentials*
+*openenv*.json
+*.csv
+*.jsonl
+*.json.gz
+*.log
+*.zip
+*.tar*
+*.local
+*.bak
+.DS_Store
+__pycache__/
+*.py[cod]

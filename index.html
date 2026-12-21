@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>TBS 轨迹 · tb_science_web_ae</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script defer src="data/catalog.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<aside id="side">
+  <header class="brand">
+    <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+      <rect width="36" height="36" rx="10" fill="#125E57"/>
+      <path d="M10 10v11a5 5 0 0 0 5 5h11M10 18h9a6 6 0 0 0 6-6v-2" stroke="white" stroke-width="1.8"/>
+      <g fill="#B9F3CC"><circle cx="10" cy="10" r="3"/><circle cx="25" cy="10" r="3"/><circle cx="26" cy="26" r="3"/></g>
+    </svg>
+    <div><strong>TBS 轨迹</strong><div class="sub">70 题 &nbsp;·&nbsp; 619 次运行</div></div>
+    <button id="summary" class="plain">总览</button>
+  </header>
+  <div class="find">
+    <input type="search" id="search" placeholder="搜索题名、题面、ID 或 #题号" aria-label="搜索题目">
+    <div class="filters"><button data-filter="all" class="on">全部 70</button><button data-filter="none">均未过 18</button><button data-filter="some">有通过 52</button></div>
+  </div>
+  <div class="thead"><span id="count">题目</span><small>192K　1M　Q</small></div>
+  <nav id="tasks"></nav>
+  <footer><span id="mode"></span><button id="help" class="link">使用说明</button></footer>
+</aside>
+<main>
+  <div class="runHead">
+    <div class="crumb"><button id="back" class="plain">题目</button><span id="taskNumber"></span><span>tb_science_web_ae</span><span>@ba17088c</span><span>EV #259 · Web</span></div>
+    <div class="title"><h1 id="taskName">正在加载轨迹…</h1><div class="actions"><button id="question">查看题面</button><button id="info">运行信息</button><a href="#" target="_blank" rel="noopener noreferrer" id="platform">OpenEnv ↗</a></div></div>
+    <div id="rounds"></div>
+  </div>
+  <div id="metrics"></div>
+  <div id="bodyPanels">
+    <section class="rail">
+      <div class="railHead">
+        <div class="line"><b>步骤 <span id="stepCount"></span></b><div><button class="link" id="first">首步</button><button class="link" id="last">末步 ↘</button></div></div>
+        <input type="search" id="inRun" placeholder="搜索本次轨迹，或输入 #步数" aria-label="搜索本次轨迹">
+        <div class="filters" id="stepFilters"><button class="on" data-type="all">全部</button><button data-type="err">异常</button><button data-type="text">有回复</button><button data-type="web">联网</button></div>
+      </div>
+      <div id="steps"></div>
+    </section>
+    <section id="panel">
+      <div class="stepHead">
+        <b id="stepName"></b>
+        <button id="prev" aria-label="上一步" title="上一步（←）">←</button><button id="next" aria-label="下一步" title="下一步（→）">→</button>
+      </div>
+      <article id="content"></article>
+    </section>
+  </div>
+</main>
+<dialog id="modal"><header><h2 id="mtitle"></h2><button id="close" aria-label="关闭">×</button></header><div id="mcontent"></div></dialog>
+</body>
+</html>
